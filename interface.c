@@ -142,6 +142,7 @@ void create_text(const char *name, const char *text, const char *font_path, int 
     }
 
     text_list[texts_count].name = strdup(name);
+    text_list[texts_count].text = strdup(text);
     text_list[texts_count].texture = texture;
 
     texts_count++;
@@ -155,7 +156,35 @@ void draw_text(const char *text_name, const char *rect_name)
     if (texture == NULL || rect == NULL)
         return;
 
-    SDL_RenderCopy(renderer, texture, NULL, rect);
+    TTF_Font *font = TTF_OpenFont("font.ttf", 32);
+
+    int text_width;
+    int text_height;
+
+    char *text_from_label;
+
+    for ( int i = 0; i < texts_count; i++ )
+    {
+        if (strcmp(text_list[i].name, text_name) == 0)
+        {
+            text_from_label = text_list[i].text;
+        }
+    }
+
+    TTF_SizeUTF8(font, text_from_label, &text_width, &text_height);
+
+    int extra_w = rect->w - text_width;
+    int extra_h = rect->h - text_height;
+
+    SDL_Rect text_rect;
+
+    text_rect.x = rect->x + ( extra_w / 2 );
+    text_rect.y = rect->y + ( extra_h / 2 );
+    text_rect.w = text_width;
+    text_rect.h = text_height;
+
+    SDL_RenderCopy(renderer, texture, NULL, &text_rect);
+    TTF_CloseFont(font);
 }
 
 void set_text(const char *name, const char *text, const char *font_path, int size, SDL_Color color)

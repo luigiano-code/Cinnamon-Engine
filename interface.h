@@ -42,6 +42,7 @@ SDL_Texture *get_texture(const char *name);
 typedef struct {
     char *name;
     SDL_Texture *texture;
+    char *text;
 } Text;
 
 extern Text text_list[TEXTS];
