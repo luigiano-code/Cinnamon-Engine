@@ -43,6 +43,7 @@ typedef struct {
     char *name;
     SDL_Texture *texture;
     char *text;
+    int size;
 } Text;
 
 extern Text text_list[TEXTS];

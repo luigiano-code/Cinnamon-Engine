@@ -144,6 +144,7 @@ void create_text(const char *name, const char *text, const char *font_path, int 
     text_list[texts_count].name = strdup(name);
     text_list[texts_count].text = strdup(text);
     text_list[texts_count].texture = texture;
+    text_list[texts_count].size = size;
 
     texts_count++;
 }
@@ -156,20 +157,22 @@ void draw_text(const char *text_name, const char *rect_name)
     if (texture == NULL || rect == NULL)
         return;
 
-    TTF_Font *font = TTF_OpenFont("font.ttf", 32);
-
     int text_width;
     int text_height;
 
     char *text_from_label;
+    int fontsize;
 
     for ( int i = 0; i < texts_count; i++ )
     {
         if (strcmp(text_list[i].name, text_name) == 0)
         {
             text_from_label = text_list[i].text;
+            fontsize = text_list[i].size;
         }
     }
+
+    TTF_Font *font = TTF_OpenFont("font.ttf", fontsize);
 
     TTF_SizeUTF8(font, text_from_label, &text_width, &text_height);
 
