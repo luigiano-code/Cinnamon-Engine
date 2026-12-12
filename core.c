@@ -11,6 +11,8 @@
 int mouse_x = 0;
 int mouse_y = 0;
 
+int scroll = 0;
+
 bool is_key_pressed(SDL_Scancode key)
 {
     const Uint8 *keyboard = SDL_GetKeyboardState(NULL);
@@ -31,16 +33,29 @@ bool wait(Uint32 time)
 
 int start() 
 {
+
     bool running = true;
     SDL_Event event;
     while (running)
     {        
         
+        scroll = 0;
         while (SDL_PollEvent(&event)) 
         {
             if (event.type == SDL_QUIT) 
             {
                 running = false;
+            }
+            if (event.type == SDL_MOUSEWHEEL)
+            {
+                if (event.wheel.y > 0)
+                {
+                    scroll = 1;
+                }
+                else if (event.wheel.y < 0)
+                {
+                    scroll = -1;
+                }
             }
 			if (event.type == SDL_MOUSEBUTTONDOWN &&
 				event.button.button == SDL_BUTTON_LEFT)

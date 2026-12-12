@@ -9,6 +9,8 @@ int start(void);
 extern int mouse_x;
 extern int mouse_y;
 
+extern int scroll;
+
 bool is_key_pressed(SDL_Scancode key);
 bool wait(Uint32 time);
 
