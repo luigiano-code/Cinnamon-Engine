@@ -220,6 +220,7 @@ void set_text(const char *name, const char *text, const char *font_path, int siz
             text_list[i].texture =
                 SDL_CreateTextureFromSurface(renderer, surface);
 
+            free(text_list[i].text);
             text_list[i].text = strdup(text);
             text_list[i].size = size;
 
